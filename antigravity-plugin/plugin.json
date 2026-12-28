@@ -1,0 +1,12 @@
+{
+  "name": "paper2lab",
+  "displayName": "Paper2Lab",
+  "version": "0.1.0",
+  "description": "Read papers and code, replay controlled experiments, and explore methods with interactive HTML/Manim animations. Currently focused on engineering disciplines, with planned expansion to all academic disciplines.",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Create an interactive HTML animation explaining the problem this paper solves, key equations, and experimental limitations.",
+    "Trace a concrete input-to-output path in this repository with an interactive HTML animation covering the core functions and a failure case.",
+    "Reproduce the experiment and animate the baseline comparison, clearly separating paper results, local runs, and unverified items."
+  ]
+}

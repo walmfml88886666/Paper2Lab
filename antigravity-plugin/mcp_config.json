@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "paper2lab": {
+      "command": "paper2lab-mcp",
+      "args": [],
+      "env": {
+        "PYTHONUNBUFFERED": "1"
+      }
+    }
+  }
+}

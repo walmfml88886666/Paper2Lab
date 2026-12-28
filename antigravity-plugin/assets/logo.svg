@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+ <title>Paper2Lab</title>
+ <defs>
+  <linearGradient id="ink" x2=".7" y2="1">
+   <stop stop-color="#164168"/><stop offset="1" stop-color="#081a34"/>
+  </linearGradient>
+ </defs>
+ <rect x="2" y="2" width="124" height="124" rx="30" fill="url(#ink)"/>
+ <path fill="#f7fbff" d="M21 28Q43 25 60 38V104Q43 91 21 94Z"/>
+ <path fill="#67edd7" d="M68 38Q85 25 107 28V94Q85 91 68 104Z"/>
+ <path d="M54 44H74M59 45V60L43 85Q40 91 47 91H81Q88 91 85 85L69 60V45" stroke="#102e4b" stroke-width="7" stroke-linejoin="round" stroke-linecap="round" fill="#102e4b"/>
+ <path d="M55 73Q62 77 73 73L81 87H47Z" fill="#ffb95c"/>
+ <circle cx="64" cy="66" r="4" fill="#fff"/>
+</svg>

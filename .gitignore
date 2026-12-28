@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+*.so
+.venv/
+.pytest_cache/
+.ruff_cache/
+data/
+dist/
+build/
+*.egg-info/
+.env
+*.db
+*.db-shm
+*.db-wal
+*.mp4
+*.tmp
