@@ -115,6 +115,31 @@ Sanitized machine-readable reports live under [`docs/benchmarks/`](docs/benchmar
 
 ---
 
+## Project Structure
+
+```text
+Paper2Lab/
+├── antigravity-plugin/          # Antigravity plugin manifest, skill, rules, verifier & logo
+├── docs/
+│   ├── architecture.md          # Design deep-dive, benchmarks & honest limitations
+│   ├── benchmarks/              # Sanitized JSON evaluation reports
+│   └── *.png                    # 2x Retina workflow, demo, architecture & comparison visuals
+├── examples/
+│   ├── host_configs/            # Placeholder MCP templates (Codex, ChatGPT, DeepSeek Harness)
+│   └── quickstart_ledger_demo.py
+├── src/paper2lab/
+│   ├── adapters/                # MCP server (8 tools), host config exporter & local LLM server
+│   ├── core/                    # GT-EIR state, context cache, permissions, router & synthesizer
+│   ├── memory/                  # SQLite ExperimentLedger, M+/M- store & Auto Dream compactor
+│   ├── post_training/           # Verifiable reward, rollout env, trajectory export & GRPO trainer
+│   ├── reader/                  # Repo scanner & offline XSS-safe interactive HTML lesson renderer
+│   ├── sandboxes/               # Python runner, Manim L1 probe, Chromium probe & L2 critic
+│   └── subgraphs/               # LangGraph Subgraph A, Subgraph B & global orchestrator
+└── tests/                       # 41 unit, integration, hygiene & version-sync tests
+```
+
+---
+
 ## Related Projects & License
 
 - **Companion plugin:** [**PySci-Auditor**](https://github.com/walmfml88886666/PySci-Auditor) — strictly read-only Python &amp; ML/robotics silent-bug auditor (`bwrap` sandbox).
