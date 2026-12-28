@@ -2,6 +2,12 @@
 
 All notable changes to **Paper2Lab** are documented in this file.
 
+## [0.4.0] - 2026-12-28
+### Added
+- 2x Retina English diagrams: `paper2lab_workflow.png`, `paper2lab_architecture.png`, `demo_cli_pipeline.png`, and `demo_comparison.png`.
+- Deep-dive documentation `docs/architecture.md` with honest benchmark boundaries.
+- Sanitized machine-readable evaluation reports under `docs/benchmarks/`.
+
 ## [0.3.0] - 2026-12-28
 ### Added
 - Portable placeholder multi-host MCP templates under `examples/host_configs/`.

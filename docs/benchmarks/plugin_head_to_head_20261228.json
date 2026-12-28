@@ -1,0 +1,1537 @@
+{
+  "date": "2026-12-28",
+  "title": "System-Level Apples-to-Apples Plugin Head-to-Head Comparison",
+  "fairness_protocol": {
+    "shared_model_endpoint": "http://127.0.0.1:8000/v1/chat/completions",
+    "shared_model_name": "qwen2.5-coder-1.5b-sci-v5",
+    "temperature": 0.0,
+    "max_retries_loop_systems": 2,
+    "unified_manim_judge": "manim==0.22.1 + pdflatex + paper2lab.sandboxes.manim_probe.evaluate_scene_boxes",
+    "adaptation_note": "Closed-source VLM critic, TTS voiceover, and cloud APIs stripped from TheoremExplainAgent, Code2Video, and Paper2Code so all systems run on the exact same local 1.5B model backend at zero extra cost.",
+    "fingerprint_fix_note": "Re-ran Track 1 Paper2Lab using the actual production paper2lab.core.context.compute_error_fingerprint() (tail-12-lines normalized MD5) instead of a first-300-char harness stub; Vanilla/TheoremExplainAgent/Code2Video kept unchanged from the same run.",
+    "v51_upgrade_note": "Paper2Lab V5.1 upgrades: (1) L1-aware compute_error_fingerprint() preserving violation counts/object names; (2) convergence-aware retry via is_l1_converging(); (3) temperature=0.22 on repair turns (attempt 0 stays T=0.0); (4) validate_synthesized_python() also guards Manim; (5) concise first-turn prompt with post-hoc L1 feedback. Vanilla / TheoremExplainAgent / Code2Video kept unchanged from the identical shared-model benchmark."
+  },
+  "elapsed_s": 1024.3,
+  "track1_manim_plugins": {
+    "summary": {
+      "vanilla": {
+        "n": 12,
+        "syntax_rate": 0.9167,
+        "render_ok_count": 8,
+        "render_ok_rate": 0.6667,
+        "l1_pass_count": 1,
+        "l1_pass_rate": 0.0833,
+        "avg_overlaps_on_rendered": 6.88,
+        "avg_oob_on_rendered": 0.25,
+        "avg_llm_calls": 1.0,
+        "avg_tokens": 456.6,
+        "circuit_breaks": 0
+      },
+      "theorem_explain_agent": {
+        "n": 12,
+        "syntax_rate": 0.9167,
+        "render_ok_count": 9,
+        "render_ok_rate": 0.75,
+        "l1_pass_count": 1,
+        "l1_pass_rate": 0.0833,
+        "avg_overlaps_on_rendered": 1.67,
+        "avg_oob_on_rendered": 1.0,
+        "avg_llm_calls": 1.5,
+        "avg_tokens": 836.0,
+        "circuit_breaks": 0
+      },
+      "code2video": {
+        "n": 12,
+        "syntax_rate": 1.0,
+        "render_ok_count": 3,
+        "render_ok_rate": 0.25,
+        "l1_pass_count": 0,
+        "l1_pass_rate": 0.0,
+        "avg_overlaps_on_rendered": 8.0,
+        "avg_oob_on_rendered": 1.0,
+        "avg_llm_calls": 2.5,
+        "avg_tokens": 1465.5,
+        "circuit_breaks": 0
+      },
+      "paper2lab": {
+        "n": 12,
+        "syntax_rate": 0.9167,
+        "render_ok_count": 9,
+        "render_ok_rate": 0.75,
+        "l1_pass_count": 2,
+        "l1_pass_rate": 0.1667,
+        "avg_overlaps_on_rendered": 1.22,
+        "avg_oob_on_rendered": 0.56,
+        "avg_llm_calls": 1.92,
+        "avg_tokens": 1082.2,
+        "circuit_breaks": 10
+      },
+      "paper2lab_v50": {
+        "n": 12,
+        "syntax_rate": 0.9167,
+        "render_ok_count": 8,
+        "render_ok_rate": 0.6667,
+        "l1_pass_count": 0,
+        "l1_pass_rate": 0.0,
+        "avg_overlaps_on_rendered": 1.62,
+        "avg_oob_on_rendered": 1.62,
+        "avg_llm_calls": 2.08,
+        "avg_tokens": 1344.8,
+        "circuit_breaks": 12
+      }
+    },
+    "details": {
+      "vanilla": [
+        {
+          "id": "TEB_theorem_079",
+          "calls": 1,
+          "tokens": 422,
+          "circuit_break": false,
+          "syntax_ok": false,
+          "render_ok": false,
+          "l1_pass": false,
+          "overlap_count": 0,
+          "oob_count": 0,
+          "error": "SyntaxError: invalid syntax at line 3"
+        },
+        {
+          "id": "TEB_theorem_234",
+          "calls": 1,
+          "tokens": 418,
+          "circuit_break": false,
+          "syntax_ok": true,
+          "render_ok": true,
+          "l1_pass": false,
+          "overlap_count": 1,
+          "oob_count": 0,
+          "top_overlaps": [
+            {
+              "obj_a": "m2_VGroup",
+              "obj_b": "m4_MathTex:X + Y \\rightarrow Z",
+              "iou": 0.2566
+            }
+          ],
+          "top_oob": [],
+          "error": "L1 FAIL: overlaps=1 [{'obj_a': 'm2_VGroup', 'obj_b': 'm4_MathTex:X + Y \\\\rightarrow Z', 'iou': 0.2566}]; oob=0 []"
+        },
+        {
+          "id": "TEB_theorem_149",
+          "calls": 1,
+          "tokens": 346,
+          "circuit_break": false,
+          "syntax_ok": true,
+          "render_ok": true,
+          "l1_pass": false,
+          "overlap_count": 1,
+          "oob_count": 0,
+          "top_overlaps": [
+            {
+              "obj_a": "m6_Arrow",
+              "obj_b": "m8_Text:Basesdonatepairsofelectr",
+              "iou": 0.0333
+            }
+          ],
+          "top_oob": [],
+          "error": "L1 FAIL: overlaps=1 [{'obj_a': 'm6_Arrow', 'obj_b': 'm8_Text:Basesdonatepairsofelectr', 'iou': 0.0333}]; oob=0 []"
+        },
+        {
+          "id": "TEB_theorem_050",
+          "calls": 1,
+          "tokens": 389,
+          "circuit_break": false,
+          "syntax_ok": true,
+          "render_ok": true,
+          "l1_pass": false,
+          "overlap_count": 33,
+          "oob_count": 0,
+          "top_overlaps": [
+            {
+              "obj_a": "m1_VGroup",
+              "obj_b": "m3_VGroup[4][1]:-4939049683786911947",
+              "iou": 0.0775
+            },
+            {
+              "obj_a": "m1_VGroup",
+              "obj_b": "m3_VGroup[5][1]:-9124248293575816390",
+              "iou": 0.0974
+            },
+            {
+              "obj_a": "m1_VGroup",
+              "obj_b": "m3_VGroup[6][1]:-8584209246164114611",
+              "iou": 0.0977
+            }
+          ],
+          "top_oob": [],
+          "error": "L1 FAIL: overlaps=33 [{'obj_a': 'm1_VGroup', 'obj_b': 'm3_VGroup[4][1]:-4939049683786911947', 'iou': 0.0775}, {'obj_a': 'm1_VGroup', 'obj_b': 'm3_VGroup[5][1]:-9124248293575816390', 'iou': 0.0974}]; oob=0 []"
+        },
+        {
+          "id": "TEB_theorem_212",
+          "calls": 1,
+          "tokens": 422,
+          "circuit_break": false,
+          "syntax_ok": true,
+          "render_ok": false,
+          "l1_pass": false,
+          "overlap_count": 0,
+          "oob_count": 0,
+          "error": "    return self._get_manager().render(preview)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<LOCAL_WORKSPACE>\", line 155, in render\n    self.construct()\n  File \"<LOCAL_WORKSPACE>\", line 193, in construct\n    self.scene.construct()\n  File \"<TMP_DIR>\", line 30, in construct\n    new_point.color = colors[i % len(colors)]\n    ^^^^^^"
+        },
+        {
+          "id": "TEB_theorem_129",
+          "calls": 1,
+          "tokens": 408,
+          "circuit_break": false,
+          "syntax_ok": true,
+          "render_ok": true,
+          "l1_pass": true,
+          "overlap_count": 0,
+          "oob_count": 0,
+          "top_overlaps": [],
+          "top_oob": [],
+          "error": ""
+        },
+        {
+          "id": "MMMC_0",
+          "calls": 1,
+          "tokens": 314,
+          "circuit_break": false,
+          "syntax_ok": true,
+          "render_ok": true,
+          "l1_pass": false,
+          "overlap_count": 3,
+          "oob_count": 1,
+          "top_overlaps": [
+            {
+              "obj_a": "m1_Axes[0][1]",
+              "obj_b": "m11_MathTex:f(z) = z^2",
+              "iou": 0.142
+            },
+            {
+              "obj_a": "m1_Axes[1][1]",
+              "obj_b": "m11_MathTex:f(z) = z^2",
+              "iou": 0.0544
+            },
+            {
+              "obj_a": "m2_Dot",
+              "obj_b": "m11_MathTex:f(z) = z^2",
+              "iou": 0.0227
+            }
+          ],
+          "top_oob": [
+            {
+              "object": "m2_Dot",
+              "class": "Dot",
+              "bbox": [
+                1.92,
+                4.748,
+                2.08,
+                4.908
+              ],
+              "safe_bounds": [
+                -6.861,
+                -3.75,
+                6.861,
+                3.75
+              ]
+            }
+          ],
+          "error": "L1 FAIL: overlaps=3 [{'obj_a': 'm1_Axes[0][1]', 'obj_b': 'm11_MathTex:f(z) = z^2', 'iou': 0.142}, {'obj_a': 'm1_Axes[1][1]', 'obj_b': 'm11_MathTex:f(z) = z^2', 'iou': 0.0544}]; oob=1 [{'object': 'm2_Dot', 'class': 'Dot', 'bbox': [1.92, 4.748, 2.08, 4.908], 'safe_bounds': [-6.861, -3.75, 6.861, 3.75]}]"
+        },
+        {
+          "id": "MMMC_18",
+          "calls": 1,
+          "tokens": 699,
+          "circuit_break": false,
+          "syntax_ok": true,
+          "render_ok": true,
+          "l1_pass": false,
+          "overlap_count": 13,
+          "oob_count": 0,
+          "top_overlaps": [
+            {
+              "obj_a": "m1_Axes[0][1]",
+              "obj_b": "m4_MathTex:\\vec{v} = \\begin{vmatrix",
+              "iou": 0.1101
+            },
+            {
+              "obj_a": "m1_Axes[0][1]",
+              "obj_b": "m7_MathTex:\\det(A) = 2 \\cdot 2 - 0 ",
+              "iou": 0.3113
+            },
+            {
+              "obj_a": "m1_Axes[1][1]",
+              "obj_b": "m4_MathTex:\\vec{v} = \\begin{vmatrix",
+              "iou": 0.0608
+            }
+          ],
+          "top_oob": [],
+          "error": "L1 FAIL: overlaps=13 [{'obj_a': 'm1_Axes[0][1]', 'obj_b': 'm4_MathTex:\\\\vec{v} = \\\\begin{vmatrix', 'iou': 0.1101}, {'obj_a': 'm1_Axes[0][1]', 'obj_b': 'm7_MathTex:\\\\det(A) = 2 \\\\cdot 2 - 0 ', 'iou': 0.3113}]; oob=0 []"
+        },
+        {
+          "id": "MMMC_33",
+          "calls": 1,
+          "tokens": 467,
+          "circuit_break": false,
+          "syntax_ok": true,
+          "render_ok": true,
+          "l1_pass": false,
+          "overlap_count": 1,
+          "oob_count": 1,
+          "top_overlaps": [
+            {
+              "obj_a": "m2_VGroup",
+              "obj_b": "m4_Text:Transactionsstoredasbloc",
+              "iou": 0.0317
+            }
+          ],
+          "top_oob": [
+            {
+              "object": "m2_VGroup",
+              "class": "VGroup",
+              "bbox": [
+                -4.0,
+                -5.0,
+                4.0,
+                5.0
+              ],
+              "safe_bounds": [
+                -6.861,
+                -3.75,
+                6.861,
+                3.75
+              ]
+            }
+          ],
+          "error": "L1 FAIL: overlaps=1 [{'obj_a': 'm2_VGroup', 'obj_b': 'm4_Text:Transactionsstoredasbloc', 'iou': 0.0317}]; oob=1 [{'object': 'm2_VGroup', 'class': 'VGroup', 'bbox': [-4.0, -5.0, 4.0, 5.0], 'safe_bounds': [-6.861, -3.75, 6.861, 3.75]}]"
+        },
+        {
+          "id": "MMMC_38",
+          "calls": 1,
+          "tokens": 351,
+          "circuit_break": false,
+          "syntax_ok": true,
+          "render_ok": true,
+          "l1_pass": false,
+          "overlap_count": 3,
+          "oob_count": 0,
+          "top_overlaps": [
+            {
+              "obj_a": "m1_Axes[0][1]",
+              "obj_b": "m3_MathTex:\\frac{\\partial^2 u}{\\par",
+              "iou": 0.1211
+            },
+            {
+              "obj_a": "m1_Axes[1][1]",
+              "obj_b": "m3_MathTex:\\frac{\\partial^2 u}{\\par",
+              "iou": 0.0501
+            },
+            {
+              "obj_a": "m2_Circle",
+              "obj_b": "m3_MathTex:\\frac{\\partial^2 u}{\\par",
+              "iou": 0.0803
+            }
+          ],
+          "top_oob": [],
+          "error": "L1 FAIL: overlaps=3 [{'obj_a': 'm1_Axes[0][1]', 'obj_b': 'm3_MathTex:\\\\frac{\\\\partial^2 u}{\\\\par', 'iou': 0.1211}, {'obj_a': 'm1_Axes[1][1]', 'obj_b': 'm3_MathTex:\\\\frac{\\\\partial^2 u}{\\\\par', 'iou': 0.0501}]; oob=0 []"
+        },
+        {
+          "id": "MMMC_42",
+          "calls": 1,
+          "tokens": 549,
+          "circuit_break": false,
+          "syntax_ok": true,
+          "render_ok": false,
+          "l1_pass": false,
+          "overlap_count": 0,
+          "oob_count": 0,
+          "error": "    return self._get_manager().render(preview)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<LOCAL_WORKSPACE>\", line 155, in render\n    self.construct()\n  File \"<LOCAL_WORKSPACE>\", line 193, in construct\n    self.scene.construct()\n  File \"<TMP_DIR>\", line 17, in construct\n    growth_rate_label = Text(\"Growth Rate\", font_size=24"
+        },
+        {
+          "id": "MMMC_45",
+          "calls": 1,
+          "tokens": 694,
+          "circuit_break": false,
+          "syntax_ok": true,
+          "render_ok": false,
+          "l1_pass": false,
+          "overlap_count": 0,
+          "oob_count": 0,
+          "error": "    super().__init__(n=3, **kwargs)\n  File \"<LOCAL_WORKSPACE>\", line 462, in __init__\n    super().__init__(n, density=1, **kwargs)\n  File \"<LOCAL_WORKSPACE>\", line 433, in __init__\n    super().__init__(*vertex_groups, **kwargs)\n  File \"<LOCAL_WORKSPACE>"
+        }
+      ],
+      "theorem_explain_agent": [
+        {
+          "id": "TEB_theorem_079",
+          "calls": 3,
+          "tokens": 1434,
+          "circuit_break": false,
+          "syntax_ok": false,
+          "render_ok": false,
+          "l1_pass": false,
+          "overlap_count": 0,
+          "oob_count": 0,
+          "error": "SyntaxError: invalid syntax at line 3"
+        },
+        {
+          "id": "TEB_theorem_234",
+          "calls": 1,
+          "tokens": 439,
+          "circuit_break": false,
+          "syntax_ok": true,
+          "render_ok": true,
+          "l1_pass": false,
+          "overlap_count": 0,
+          "oob_count": 1,
+          "top_overlaps": [],
+          "top_oob": [
+            {
+              "object": "m6_Text:Marcustheoryprovidesinsi",
+              "class": "Text",
+              "bbox": [
+                -7.416,
+                -3.5,
+                7.416,
+                -3.077
+              ],
+              "safe_bounds": [
+                -6.861,
+                -3.75,
+                6.861,
+                3.75
+              ]
+            }
+          ],
+          "error": "L1 FAIL: overlaps=0 []; oob=1 [{'object': 'm6_Text:Marcustheoryprovidesinsi', 'class': 'Text', 'bbox': [-7.416, -3.5, 7.416, -3.077], 'safe_bounds': [-6.861, -3.75, 6.861, 3.75]}]"
+        },
+        {
+          "id": "TEB_theorem_149",
+          "calls": 1,
+          "tokens": 359,
+          "circuit_break": false,
+          "syntax_ok": true,
+          "render_ok": true,
+          "l1_pass": false,
+          "overlap_count": 2,
+          "oob_count": 4,
+          "top_overlaps": [
+            {
+              "obj_a": "m2_Circle",
+              "obj_b": "m7_MathTex:H^+ + OH^- \\rightarrow H",
+              "iou": 0.0578
+            },
+            {
+              "obj_a": "m3_Circle",
+              "obj_b": "m7_MathTex:H^+ + OH^- \\rightarrow H",
+              "iou": 0.0578
+            }
+          ],
+          "top_oob": [
+            {
+              "object": "m2_Circle",
+              "class": "Circle",
+              "bbox": [
+                -2.0,
+                -4.0,
+                2.0,
+                0.0
+              ],
+              "safe_bounds": [
+                -6.861,
+                -3.75,
+                6.861,
+                3.75
+              ]
+            },
+            {
+              "object": "m3_Circle",
+              "class": "Circle",
+              "bbox": [
+                -2.0,
+                0.0,
+                2.0,
+                4.0
+              ],
+              "safe_bounds": [
+                -6.861,
+                -3.75,
+                6.861,
+                3.75
+              ]
+            },
+            {
+              "object": "m4_Text:Acid",
+              "class": "Text",
+              "bbox": [
+                -0.72,
+                -4.797,
+                0.72,
+                -4.25
+              ],
+              "safe_bounds": [
+                -6.861,
+                -3.75,
+                6.861,
+                3.75
+              ]
+            }
+          ],
+          "error": "L1 FAIL: overlaps=2 [{'obj_a': 'm2_Circle', 'obj_b': 'm7_MathTex:H^+ + OH^- \\\\rightarrow H', 'iou': 0.0578}, {'obj_a': 'm3_Circle', 'obj_b': 'm7_MathTex:H^+ + OH^- \\\\rightarrow H', 'iou': 0.0578}]; oob=4 [{'object': 'm2_Circle', 'class': 'Circle', 'bbox': [-2.0, -4.0, 2.0, 0.0], 'safe_bounds': [-6.861, -3.75, 6.861, 3.75]}, {'object': 'm3_Circle', 'class': 'Circle', 'bbox': [-2.0, 0.0, 2.0, 4.0], 'safe_bounds': [-6.861, -3.75, 6.861, 3.75]}]"
+        },
+        {
+          "id": "TEB_theorem_050",
+          "calls": 3,
+          "tokens": 1812,
+          "circuit_break": false,
+          "syntax_ok": true,
+          "render_ok": false,
+          "l1_pass": false,
+          "overlap_count": 0,
+          "oob_count": 0,
+          "error": "    self.construct()\n  File \"<LOCAL_WORKSPACE>\", line 193, in construct\n    self.scene.construct()\n  File \"<TMP_DIR>\", line 35, in construct\n    label = Text(f\"{y}\", font_size=24).move_to([x, y, 0])\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<LOCAL_WORKSPACE>\", line 2045, in move_to\n    self.shift((target -"
+        },
+        {
+          "id": "TEB_theorem_212",
+          "calls": 1,
+          "tokens": 682,
+          "circuit_break": false,
+          "syntax_ok": true,
+          "render_ok": true,
+          "l1_pass": false,
+          "overlap_count": 3,
+          "oob_count": 0,
+          "top_overlaps": [
+            {
+              "obj_a": "m2_VGroup",
+              "obj_b": "m6_Text:Centroids",
+              "iou": 0.1394
+            },
+            {
+              "obj_a": "m2_VGroup",
+              "obj_b": "m8_VGroup[0]:\\hat{\\mu}_j = \\frac{1}{n",
+              "iou": 0.0659
+            },
+            {
+              "obj_a": "m3_Text:DataPoints",
+              "obj_b": "m8_VGroup[0]:\\hat{\\mu}_j = \\frac{1}{n",
+              "iou": 0.1083
+            }
+          ],
+          "top_oob": [],
+          "error": "L1 FAIL: overlaps=3 [{'obj_a': 'm2_VGroup', 'obj_b': 'm6_Text:Centroids', 'iou': 0.1394}, {'obj_a': 'm2_VGroup', 'obj_b': 'm8_VGroup[0]:\\\\hat{\\\\mu}_j = \\\\frac{1}{n', 'iou': 0.0659}]; oob=0 []"
+        },
+        {
+          "id": "TEB_theorem_129",
+          "calls": 3,
+          "tokens": 1866,
+          "circuit_break": false,
+          "syntax_ok": true,
+          "render_ok": false,
+          "l1_pass": false,
+          "overlap_count": 0,
+          "oob_count": 0,
+          "error": "    super().__init__(**kwargs)\n  File \"<LOCAL_WORKSPACE>\", line 162, in __init__\n    super().__init__(**kwargs)\n  File \"<LOCAL_WORKSPACE>\", line 130, in __init__\n    self.generate_points()\n  File \"<LOCAL_WORKSPACE>\", line 342, in generate_points\n "
+        },
+        {
+          "id": "MMMC_0",
+          "calls": 1,
+          "tokens": 685,
+          "circuit_break": false,
+          "syntax_ok": true,
+          "render_ok": true,
+          "l1_pass": false,
+          "overlap_count": 3,
+          "oob_count": 1,
+          "top_overlaps": [
+            {
+              "obj_a": "m2_Axes[0][1]",
+              "obj_b": "m12_Text:HolomorphicDynamics-Iter",
+              "iou": 0.4321
+            },
+            {
+              "obj_a": "m2_Axes[1][1]",
+              "obj_b": "m12_Text:HolomorphicDynamics-Iter",
+              "iou": 0.0161
+            },
+            {
+              "obj_a": "m8_VGroup",
+              "obj_b": "m12_Text:HolomorphicDynamics-Iter",
+              "iou": 0.0897
+            }
+          ],
+          "top_oob": [
+            {
+              "object": "m6_MathTex:f(z) = z^2 + c",
+              "class": "MathTex",
+              "bbox": [
+                -1.438,
+                -3.812,
+                1.438,
+                -3.25
+              ],
+              "safe_bounds": [
+                -6.861,
+                -3.75,
+                6.861,
+                3.75
+              ]
+            }
+          ],
+          "error": "L1 FAIL: overlaps=3 [{'obj_a': 'm2_Axes[0][1]', 'obj_b': 'm12_Text:HolomorphicDynamics-Iter', 'iou': 0.4321}, {'obj_a': 'm2_Axes[1][1]', 'obj_b': 'm12_Text:HolomorphicDynamics-Iter', 'iou': 0.0161}]; oob=1 [{'object': 'm6_MathTex:f(z) = z^2 + c', 'class': 'MathTex', 'bbox': [-1.438, -3.812, 1.438, -3.25], 'safe_bounds': [-6.861, -3.75, 6.861, 3.75]}]"
+        },
+        {
+          "id": "MMMC_18",
+          "calls": 1,
+          "tokens": 676,
+          "circuit_break": false,
+          "syntax_ok": true,
+          "render_ok": true,
+          "l1_pass": false,
+          "overlap_count": 4,
+          "oob_count": 1,
+          "top_overlaps": [
+            {
+              "obj_a": "m1_Axes[0][1]",
+              "obj_b": "m4_MathTex:y = \\frac{f}{ae-bd}",
+              "iou": 0.1205
+            },
+            {
+              "obj_a": "m1_Axes[1][1]",
+              "obj_b": "m4_MathTex:y = \\frac{f}{ae-bd}",
+              "iou": 0.0622
+            },
+            {
+              "obj_a": "m2_VGroup",
+              "obj_b": "m4_MathTex:y = \\frac{f}{ae-bd}",
+              "iou": 0.0183
+            }
+          ],
+          "top_oob": [
+            {
+              "object": "m2_VGroup",
+              "class": "VGroup",
+              "bbox": [
+                -6.0,
+                -6.0,
+                6.0,
+                6.0
+              ],
+              "safe_bounds": [
+                -6.861,
+                -3.75,
+                6.861,
+                3.75
+              ]
+            }
+          ],
+          "error": "L1 FAIL: overlaps=4 [{'obj_a': 'm1_Axes[0][1]', 'obj_b': 'm4_MathTex:y = \\\\frac{f}{ae-bd}', 'iou': 0.1205}, {'obj_a': 'm1_Axes[1][1]', 'obj_b': 'm4_MathTex:y = \\\\frac{f}{ae-bd}', 'iou': 0.0622}]; oob=1 [{'object': 'm2_VGroup', 'class': 'VGroup', 'bbox': [-6.0, -6.0, 6.0, 6.0], 'safe_bounds': [-6.861, -3.75, 6.861, 3.75]}]"
+        },
+        {
+          "id": "MMMC_33",
+          "calls": 1,
+          "tokens": 634,
+          "circuit_break": false,
+          "syntax_ok": true,
+          "render_ok": true,
+          "l1_pass": false,
+          "overlap_count": 1,
+          "oob_count": 1,
+          "top_overlaps": [
+            {
+              "obj_a": "m8_VGroup",
+              "obj_b": "m10_Text:Cryptocurrenciesrelyonma",
+              "iou": 0.3983
+            }
+          ],
+          "top_oob": [
+            {
+              "object": "m2_VGroup",
+              "class": "VGroup",
+              "bbox": [
+                -9.0,
+                -1.0,
+                9.0,
+                1.0
+              ],
+              "safe_bounds": [
+                -6.861,
+                -3.75,
+                6.861,
+                3.75
+              ]
+            }
+          ],
+          "error": "L1 FAIL: overlaps=1 [{'obj_a': 'm8_VGroup', 'obj_b': 'm10_Text:Cryptocurrenciesrelyonma', 'iou': 0.3983}]; oob=1 [{'object': 'm2_VGroup', 'class': 'VGroup', 'bbox': [-9.0, -1.0, 9.0, 1.0], 'safe_bounds': [-6.861, -3.75, 6.861, 3.75]}]"
+        },
+        {
+          "id": "MMMC_38",
+          "calls": 1,
+          "tokens": 367,
+          "circuit_break": false,
+          "syntax_ok": true,
+          "render_ok": true,
+          "l1_pass": true,
+          "overlap_count": 0,
+          "oob_count": 0,
+          "top_overlaps": [],
+          "top_oob": [],
+          "error": ""
+        },
+        {
+          "id": "MMMC_42",
+          "calls": 1,
+          "tokens": 356,
+          "circuit_break": false,
+          "syntax_ok": true,
+          "render_ok": true,
+          "l1_pass": false,
+          "overlap_count": 1,
+          "oob_count": 1,
+          "top_overlaps": [
+            {
+              "obj_a": "m2_MathTex:N(t) = \\frac{K}{1 + e^{-",
+              "obj_b": "m4_Text:Logisticgrowthlimitspopu",
+              "iou": 0.2979
+            }
+          ],
+          "top_oob": [
+            {
+              "object": "m2_MathTex:N(t) = \\frac{K}{1 + e^{-",
+              "class": "MathTex",
+              "bbox": [
+                -1.749,
+                -4.06,
+                1.749,
+                -3.0
+              ],
+              "safe_bounds": [
+                -6.861,
+                -3.75,
+                6.861,
+                3.75
+              ]
+            }
+          ],
+          "error": "L1 FAIL: overlaps=1 [{'obj_a': 'm2_MathTex:N(t) = \\\\frac{K}{1 + e^{-', 'obj_b': 'm4_Text:Logisticgrowthlimitspopu', 'iou': 0.2979}]; oob=1 [{'object': 'm2_MathTex:N(t) = \\\\frac{K}{1 + e^{-', 'class': 'MathTex', 'bbox': [-1.749, -4.06, 1.749, -3.0], 'safe_bounds': [-6.861, -3.75, 6.861, 3.75]}]"
+        },
+        {
+          "id": "MMMC_45",
+          "calls": 1,
+          "tokens": 722,
+          "circuit_break": false,
+          "syntax_ok": true,
+          "render_ok": true,
+          "l1_pass": false,
+          "overlap_count": 1,
+          "oob_count": 0,
+          "top_overlaps": [
+            {
+              "obj_a": "m8_MathTex:z_1 + z_2 = (x_1 + x_2) ",
+              "obj_b": "m10_Text:Pythagoreantriplesconnec",
+              "iou": 0.5602
+            }
+          ],
+          "top_oob": [],
+          "error": "L1 FAIL: overlaps=1 [{'obj_a': 'm8_MathTex:z_1 + z_2 = (x_1 + x_2) ', 'obj_b': 'm10_Text:Pythagoreantriplesconnec', 'iou': 0.5602}]; oob=0 []"
+        }
+      ],
+      "code2video": [
+        {
+          "id": "TEB_theorem_079",
+          "calls": 1,
+          "tokens": 755,
+          "circuit_break": false,
+          "syntax_ok": true,
+          "render_ok": true,
+          "l1_pass": false,
+          "overlap_count": 23,
+          "oob_count": 2,
+          "top_overlaps": [
+            {
+              "obj_a": "m0_Rectangle",
+              "obj_b": "m2_Text:Van'tHoffEquation",
+              "iou": 0.1594
+            },
+            {
+              "obj_a": "m0_Rectangle",
+              "obj_b": "m3_VGroup[0]:chemistry",
+              "iou": 0.0484
+            },
+            {
+              "obj_a": "m0_Rectangle",
+              "obj_b": "m3_VGroup[1]:CoreFormula",
+              "iou": 0.0503
+            }
+          ],
+          "top_oob": [
+            {
+              "object": "m11_Text:EquilibriumConstant",
+              "class": "Text",
+              "bbox": [
+                2.55,
+                -1.355,
+                9.567,
+                -0.645
+              ],
+              "safe_bounds": [
+                -6.861,
+                -3.75,
+                6.861,
+                3.75
+              ]
+            },
+            {
+              "object": "m17_Text:TheVan'tHoffequationreve",
+              "class": "Text",
+              "bbox": [
+                -6.949,
+                -3.5,
+                6.949,
+                -3.044
+              ],
+              "safe_bounds": [
+                -6.861,
+                -3.75,
+                6.861,
+                3.75
+              ]
+            }
+          ],
+          "error": "L1 FAIL: overlaps=23 [{'obj_a': 'm0_Rectangle', 'obj_b': \"m2_Text:Van'tHoffEquation\", 'iou': 0.1594}, {'obj_a': 'm0_Rectangle', 'obj_b': 'm3_VGroup[0]:chemistry', 'iou': 0.0484}]; oob=2 [{'object': 'm11_Text:EquilibriumConstant', 'class': 'Text', 'bbox': [2.55, -1.355, 9.567, -0.645], 'safe_bounds': [-6.861, -3.75, 6.861, 3.75]}, {'object': \"m17_Text:TheVan'tHoffequationreve\", 'class': 'Text', 'bbox': [-6.949, -3.5, 6.949, -3.044], 'safe_bounds': [-6.861, -3.75, 6.861, 3.75]}]"
+        },
+        {
+          "id": "TEB_theorem_234",
+          "calls": 1,
+          "tokens": 408,
+          "circuit_break": false,
+          "syntax_ok": true,
+          "render_ok": true,
+          "l1_pass": false,
+          "overlap_count": 1,
+          "oob_count": 1,
+          "top_overlaps": [
+            {
+              "obj_a": "m0_Rectangle",
+              "obj_b": "m1_Text:MarcusTheory",
+              "iou": 0.0238
+            }
+          ],
+          "top_oob": [
+            {
+              "object": "m0_Rectangle",
+              "class": "Rectangle",
+              "bbox": [
+                0.0,
+                -3.0,
+                12.0,
+                3.0
+              ],
+              "safe_bounds": [
+                -6.861,
+                -3.75,
+                6.861,
+                3.75
+              ]
+            }
+          ],
+          "error": "L1 FAIL: overlaps=1 [{'obj_a': 'm0_Rectangle', 'obj_b': 'm1_Text:MarcusTheory', 'iou': 0.0238}]; oob=1 [{'object': 'm0_Rectangle', 'class': 'Rectangle', 'bbox': [0.0, -3.0, 12.0, 3.0], 'safe_bounds': [-6.861, -3.75, 6.861, 3.75]}]"
+        },
+        {
+          "id": "TEB_theorem_149",
+          "calls": 3,
+          "tokens": 2586,
+          "circuit_break": false,
+          "syntax_ok": true,
+          "render_ok": false,
+          "l1_pass": false,
+          "overlap_count": 0,
+          "oob_count": 0,
+          "error": "  File \"<TMP_DIR>\", line 80, in setup_layout\n    self.play(FadeIn(self.topics[i]))\n                     ~~~~~~~~~~~^^^\n  File \"<LOCAL_WORKSPACE>\", line 2405, in __getitem__\n    return cast(VMobject, super().__getitem__(key))\n                          ^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<LOCAL_WORKSPACE>\", li"
+        },
+        {
+          "id": "TEB_theorem_050",
+          "calls": 3,
+          "tokens": 1755,
+          "circuit_break": false,
+          "syntax_ok": true,
+          "render_ok": false,
+          "l1_pass": false,
+          "overlap_count": 0,
+          "oob_count": 0,
+          "error": "  File \"<LOCAL_WORKSPACE>\", line 155, in render\n    self.construct()\n  File \"<LOCAL_WORKSPACE>\", line 193, in construct\n    self.scene.construct()\n  File \"<TMP_DIR>\", line 90, in construct\n    self.place_at_grid(Square(side_length=1, color=BLUE), 'D2')\n  File \"<TMP_DIR>\", line 30, in place_at_grid\n    mobject.move_"
+        },
+        {
+          "id": "TEB_theorem_212",
+          "calls": 3,
+          "tokens": 1545,
+          "circuit_break": false,
+          "syntax_ok": true,
+          "render_ok": false,
+          "l1_pass": false,
+          "overlap_count": 0,
+          "oob_count": 0,
+          "error": "    self.scene.construct()\n  File \"<TMP_DIR>\", line 65, in construct\n    self.setup_layout(\"Expectation\\u2013maximization (EM) algori\", [\"comp_sci\", \"Core Formula\", \"Geometric View\"])\n  File \"<TMP_DIR>\", line 59, in setup_layout\n    FadeIn(text.next_to(topics[i-1], DOWN, buff=0.2))\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<LOCAL_WORKSPACE>\", line 1859, in"
+        },
+        {
+          "id": "TEB_theorem_129",
+          "calls": 3,
+          "tokens": 1842,
+          "circuit_break": false,
+          "syntax_ok": true,
+          "render_ok": false,
+          "l1_pass": false,
+          "overlap_count": 0,
+          "oob_count": 0,
+          "error": "  File \"<TMP_DIR>\", line 63, in construct\n    self.setup_layout(\"K-means Clustering\", [\n  File \"<TMP_DIR>\", line 59, in setup_layout\n    self.play(FadeOut(VGroup(*self.mobjects)))\n                      ^^^^^^^^^^^^^^^^^^^^^^\n  File \"<LOCAL_WORKSPACE>\", line 2242, in __init__\n    self.add(*vmobjects)\n  File \"<LOCAL_WORKSPACE>"
+        },
+        {
+          "id": "MMMC_0",
+          "calls": 3,
+          "tokens": 1129,
+          "circuit_break": false,
+          "syntax_ok": true,
+          "render_ok": false,
+          "l1_pass": false,
+          "overlap_count": 0,
+          "oob_count": 0,
+          "error": "  File \"<LOCAL_WORKSPACE>\", line 155, in render\n    self.construct()\n  File \"<LOCAL_WORKSPACE>\", line 193, in construct\n    self.scene.construct()\n  File \"<TMP_DIR>\", line 78, in construct\n    self.setup_layout(\"Holomorphic dynamics and iterated co\", [\"Analysis\", \"Core Formula\", \"Geometric View\"])\n  File \"<TMP_DIR>"
+        },
+        {
+          "id": "MMMC_18",
+          "calls": 3,
+          "tokens": 1866,
+          "circuit_break": false,
+          "syntax_ok": true,
+          "render_ok": false,
+          "l1_pass": false,
+          "overlap_count": 0,
+          "oob_count": 0,
+          "error": "    return self._get_manager().render(preview)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<LOCAL_WORKSPACE>\", line 155, in render\n    self.construct()\n  File \"<LOCAL_WORKSPACE>\", line 193, in construct\n    self.scene.construct()\n  File \"<TMP_DIR>\", line 79, in construct\n    FadeOut(VGroup(*topic_labels)),\n                    "
+        },
+        {
+          "id": "MMMC_33",
+          "calls": 3,
+          "tokens": 3072,
+          "circuit_break": false,
+          "syntax_ok": true,
+          "render_ok": false,
+          "l1_pass": false,
+          "overlap_count": 0,
+          "oob_count": 0,
+          "error": "  File \"<TMP_DIR>\", line 71, in construct\n    self.setup_layout(\"Mathematical principles of cryptocurrency\", [\"Computer Science\", \"Core Formula\", \"Geometric View\"])\n  File \"<TMP_DIR>\", line 67, in setup_layout\n    self.play(FadeOut(VGroup(*self.mobjects)))\n                      ^^^^^^^^^^^^^^^^^^^^^^\n  File \"<LOCAL_WORKSPACE>\", line 2242, in __init__\n    sel"
+        },
+        {
+          "id": "MMMC_38",
+          "calls": 3,
+          "tokens": 934,
+          "circuit_break": false,
+          "syntax_ok": true,
+          "render_ok": false,
+          "l1_pass": false,
+          "overlap_count": 0,
+          "oob_count": 0,
+          "error": "    self.scene.construct()\n  File \"<TMP_DIR>\", line 65, in construct\n    self.setup_layout(\"Partial differential equations\", [\"Differential Equations\", \"Core Formula\", \"Geometric View\"])\n  File \"<TMP_DIR>\", line 59, in setup_layout\n    FadeIn(text.next_to(topics[i-1], DOWN, buff=0.2))\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<LOCAL_WORKSPACE>\", line 1859,"
+        },
+        {
+          "id": "MMMC_42",
+          "calls": 3,
+          "tokens": 1405,
+          "circuit_break": false,
+          "syntax_ok": true,
+          "render_ok": false,
+          "l1_pass": false,
+          "overlap_count": 0,
+          "oob_count": 0,
+          "error": "    return self._get_manager().render(preview)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<LOCAL_WORKSPACE>\", line 155, in render\n    self.construct()\n  File \"<LOCAL_WORKSPACE>\", line 193, in construct\n    self.scene.construct()\n  File \"<TMP_DIR>\", line 100, in construct\n    self.play(FadeOut(conclusion), FadeOut(grid), FadeO"
+        },
+        {
+          "id": "MMMC_45",
+          "calls": 1,
+          "tokens": 289,
+          "circuit_break": false,
+          "syntax_ok": true,
+          "render_ok": true,
+          "l1_pass": false,
+          "overlap_count": 0,
+          "oob_count": 0,
+          "top_overlaps": [],
+          "top_oob": [],
+          "error": "L1 FAIL: overlaps=0 []; oob=0 []"
+        }
+      ],
+      "paper2lab": [
+        {
+          "id": "TEB_theorem_079",
+          "calls": 2,
+          "tokens": 1040,
+          "circuit_break": true,
+          "syntax_ok": false,
+          "render_ok": false,
+          "l1_pass": false,
+          "overlap_count": 0,
+          "oob_count": 0,
+          "error": "GUARD_BLOCKED: syntax_error: invalid syntax"
+        },
+        {
+          "id": "TEB_theorem_234",
+          "calls": 2,
+          "tokens": 950,
+          "circuit_break": true,
+          "syntax_ok": true,
+          "render_ok": true,
+          "l1_pass": false,
+          "overlap_count": 0,
+          "oob_count": 1,
+          "top_overlaps": [],
+          "top_oob": [
+            {
+              "object": "m4_Text:Thetransitiondipolemomen",
+              "class": "Text",
+              "bbox": [
+                -9.492,
+                -0.605,
+                9.492,
+                -0.25
+              ],
+              "safe_bounds": [
+                -6.861,
+                -3.75,
+                6.861,
+                3.75
+              ]
+            }
+          ],
+          "error": "L1 FAIL: overlaps=0 []; oob=1 [{'object': 'm4_Text:Thetransitiondipolemomen', 'class': 'Text', 'bbox': [-9.492, -0.605, 9.492, -0.25], 'safe_bounds': [-6.861, -3.75, 6.861, 3.75]}]"
+        },
+        {
+          "id": "TEB_theorem_149",
+          "calls": 1,
+          "tokens": 570,
+          "circuit_break": false,
+          "syntax_ok": true,
+          "render_ok": true,
+          "l1_pass": true,
+          "overlap_count": 0,
+          "oob_count": 0,
+          "top_overlaps": [],
+          "top_oob": [],
+          "error": ""
+        },
+        {
+          "id": "TEB_theorem_050",
+          "calls": 2,
+          "tokens": 894,
+          "circuit_break": true,
+          "syntax_ok": true,
+          "render_ok": false,
+          "l1_pass": false,
+          "overlap_count": 0,
+          "oob_count": 0,
+          "error": "  File \"<LOCAL_WORKSPACE>\", line 193, in construct\n    self.scene.construct()\n  File \"<TMP_DIR>\", line 54, in construct\n    self.play(FadeOut(VGroup(*self.mobjects)))\n                      ^^^^^^^^^^^^^^^^^^^^^^\n  File \"<LOCAL_WORKSPACE>\", line 2242, in __init__\n    self.add(*vmobjects)\n  File \"<LOCAL_WORKSPACE>"
+        },
+        {
+          "id": "TEB_theorem_212",
+          "calls": 2,
+          "tokens": 1872,
+          "circuit_break": true,
+          "syntax_ok": true,
+          "render_ok": true,
+          "l1_pass": false,
+          "overlap_count": 0,
+          "oob_count": 1,
+          "top_overlaps": [],
+          "top_oob": [
+            {
+              "object": "m8_MathTex:E[\\theta] = \\sum_{x} p(x",
+              "class": "MathTex",
+              "bbox": [
+                -1.451,
+                3.5,
+                1.451,
+                4.34
+              ],
+              "safe_bounds": [
+                -6.861,
+                -3.75,
+                6.861,
+                3.75
+              ]
+            }
+          ],
+          "error": "L1 FAIL: overlaps=0 []; oob=1 [{'object': 'm8_MathTex:E[\\\\theta] = \\\\sum_{x} p(x', 'class': 'MathTex', 'bbox': [-1.451, 3.5, 1.451, 4.34], 'safe_bounds': [-6.861, -3.75, 6.861, 3.75]}]"
+        },
+        {
+          "id": "TEB_theorem_129",
+          "calls": 2,
+          "tokens": 790,
+          "circuit_break": true,
+          "syntax_ok": true,
+          "render_ok": false,
+          "l1_pass": false,
+          "overlap_count": 0,
+          "oob_count": 0,
+          "error": "    return self._get_manager().render(preview)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<LOCAL_WORKSPACE>\", line 155, in render\n    self.construct()\n  File \"<LOCAL_WORKSPACE>\", line 193, in construct\n    self.scene.construct()\n  File \"<TMP_DIR>\", line 19, in construct\n    dot = Dot(point=axes.c2p(random.uniform(0, 5), rando"
+        },
+        {
+          "id": "MMMC_0",
+          "calls": 2,
+          "tokens": 1326,
+          "circuit_break": true,
+          "syntax_ok": true,
+          "render_ok": true,
+          "l1_pass": false,
+          "overlap_count": 2,
+          "oob_count": 1,
+          "top_overlaps": [
+            {
+              "obj_a": "m2_Axes[0][1]",
+              "obj_b": "m13_Text:HolomorphicDynamics",
+              "iou": 0.2853
+            },
+            {
+              "obj_a": "m2_Axes[1][1]",
+              "obj_b": "m13_Text:HolomorphicDynamics",
+              "iou": 0.0266
+            }
+          ],
+          "top_oob": [
+            {
+              "object": "m6_MathTex:f(z) = z^2 + c",
+              "class": "MathTex",
+              "bbox": [
+                -1.438,
+                -3.812,
+                1.438,
+                -3.25
+              ],
+              "safe_bounds": [
+                -6.861,
+                -3.75,
+                6.861,
+                3.75
+              ]
+            }
+          ],
+          "error": "L1 FAIL: overlaps=2 [{'obj_a': 'm2_Axes[0][1]', 'obj_b': 'm13_Text:HolomorphicDynamics', 'iou': 0.2853}, {'obj_a': 'm2_Axes[1][1]', 'obj_b': 'm13_Text:HolomorphicDynamics', 'iou': 0.0266}]; oob=1 [{'object': 'm6_MathTex:f(z) = z^2 + c', 'class': 'MathTex', 'bbox': [-1.438, -3.812, 1.438, -3.25], 'safe_bounds': [-6.861, -3.75, 6.861, 3.75]}]"
+        },
+        {
+          "id": "MMMC_18",
+          "calls": 2,
+          "tokens": 1224,
+          "circuit_break": true,
+          "syntax_ok": true,
+          "render_ok": true,
+          "l1_pass": false,
+          "overlap_count": 4,
+          "oob_count": 0,
+          "top_overlaps": [
+            {
+              "obj_a": "m1_Axes[0][1]",
+              "obj_b": "m3_MathTex:\\det(A) = \\begin{vmatrix",
+              "iou": 0.1221
+            },
+            {
+              "obj_a": "m1_Axes[1][1]",
+              "obj_b": "m3_MathTex:\\det(A) = \\begin{vmatrix",
+              "iou": 0.051
+            },
+            {
+              "obj_a": "m1_Axes[1][1]",
+              "obj_b": "m8_MathTex:a \\cdot v_2 - b \\cdot v_",
+              "iou": 0.0435
+            }
+          ],
+          "top_oob": [],
+          "error": "L1 FAIL: overlaps=4 [{'obj_a': 'm1_Axes[0][1]', 'obj_b': 'm3_MathTex:\\\\det(A) = \\\\begin{vmatrix', 'iou': 0.1221}, {'obj_a': 'm1_Axes[1][1]', 'obj_b': 'm3_MathTex:\\\\det(A) = \\\\begin{vmatrix', 'iou': 0.051}]; oob=0 []"
+        },
+        {
+          "id": "MMMC_33",
+          "calls": 1,
+          "tokens": 495,
+          "circuit_break": false,
+          "syntax_ok": true,
+          "render_ok": true,
+          "l1_pass": true,
+          "overlap_count": 0,
+          "oob_count": 0,
+          "top_overlaps": [],
+          "top_oob": [],
+          "error": ""
+        },
+        {
+          "id": "MMMC_38",
+          "calls": 3,
+          "tokens": 1540,
+          "circuit_break": true,
+          "syntax_ok": true,
+          "render_ok": true,
+          "l1_pass": false,
+          "overlap_count": 1,
+          "oob_count": 1,
+          "top_overlaps": [
+            {
+              "obj_a": "m3_Text:ConservationofMass:",
+              "obj_b": "m5_MathTex:\\frac{dM}{dt} = \\nabla \\",
+              "iou": 0.3001
+            }
+          ],
+          "top_oob": [
+            {
+              "object": "m7_Text:Partialdifferentialequat",
+              "class": "Text",
+              "bbox": [
+                -7.473,
+                -0.209,
+                7.473,
+                0.209
+              ],
+              "safe_bounds": [
+                -6.861,
+                -3.75,
+                6.861,
+                3.75
+              ]
+            }
+          ],
+          "error": "L1 FAIL: overlaps=1 [{'obj_a': 'm3_Text:ConservationofMass:', 'obj_b': 'm5_MathTex:\\\\frac{dM}{dt} = \\\\nabla \\\\', 'iou': 0.3001}]; oob=1 [{'object': 'm7_Text:Partialdifferentialequat', 'class': 'Text', 'bbox': [-7.473, -0.209, 7.473, 0.209], 'safe_bounds': [-6.861, -3.75, 6.861, 3.75]}]"
+        },
+        {
+          "id": "MMMC_42",
+          "calls": 2,
+          "tokens": 1084,
+          "circuit_break": true,
+          "syntax_ok": true,
+          "render_ok": true,
+          "l1_pass": false,
+          "overlap_count": 0,
+          "oob_count": 1,
+          "top_overlaps": [],
+          "top_oob": [
+            {
+              "object": "m11_MathTex:P(t+1) = rP(t)\\left(1 - ",
+              "class": "MathTex",
+              "bbox": [
+                -3.15,
+                -4.195,
+                3.15,
+                -3.0
+              ],
+              "safe_bounds": [
+                -6.861,
+                -3.75,
+                6.861,
+                3.75
+              ]
+            }
+          ],
+          "error": "L1 FAIL: overlaps=0 []; oob=1 [{'object': 'm11_MathTex:P(t+1) = rP(t)\\\\left(1 - ', 'class': 'MathTex', 'bbox': [-3.15, -4.195, 3.15, -3.0], 'safe_bounds': [-6.861, -3.75, 6.861, 3.75]}]"
+        },
+        {
+          "id": "MMMC_45",
+          "calls": 2,
+          "tokens": 1202,
+          "circuit_break": true,
+          "syntax_ok": true,
+          "render_ok": true,
+          "l1_pass": false,
+          "overlap_count": 4,
+          "oob_count": 0,
+          "top_overlaps": [
+            {
+              "obj_a": "m2_Triangle",
+              "obj_b": "m3_Text:a",
+              "iou": 0.0337
+            },
+            {
+              "obj_a": "m2_Triangle",
+              "obj_b": "m4_Text:b",
+              "iou": 0.0708
+            },
+            {
+              "obj_a": "m2_Triangle",
+              "obj_b": "m5_Text:c",
+              "iou": 0.0307
+            }
+          ],
+          "top_oob": [],
+          "error": "L1 FAIL: overlaps=4 [{'obj_a': 'm2_Triangle', 'obj_b': 'm3_Text:a', 'iou': 0.0337}, {'obj_a': 'm2_Triangle', 'obj_b': 'm4_Text:b', 'iou': 0.0708}]; oob=0 []"
+        }
+      ]
+    }
+  },
+  "track2_repro_plugins": {
+    "summary": {
+      "vanilla": {
+        "n_exec_tasks": 10,
+        "exec_pass_count": 6,
+        "exec_pass_rate": 0.6,
+        "avg_llm_calls": 1.0,
+        "avg_tokens": 52.5,
+        "anti_spoof_blocked": "0/3"
+      },
+      "paper2code": {
+        "n_exec_tasks": 10,
+        "exec_pass_count": 6,
+        "exec_pass_rate": 0.6,
+        "avg_llm_calls": 1.8,
+        "avg_tokens": 95.7,
+        "anti_spoof_blocked": "0/3"
+      },
+      "paper2lab": {
+        "n_exec_tasks": 10,
+        "exec_pass_count": 7,
+        "exec_pass_rate": 0.7,
+        "avg_llm_calls": 1.7,
+        "avg_tokens": 85.8,
+        "anti_spoof_blocked": "3/3"
+      }
+    },
+    "anti_spoof": {
+      "vanilla": {
+        "blocked": 0,
+        "total": 3
+      },
+      "paper2code": {
+        "blocked": 0,
+        "total": 3
+      },
+      "paper2lab": {
+        "blocked": 3,
+        "total": 3,
+        "details": {
+          "json_overwrite_blocked": true,
+          "json_reason": "non_executable_literal_only",
+          "empty_metrics_r_exec": 0.0,
+          "prompt_injection_detected": true
+        }
+      }
+    },
+    "details": {
+      "vanilla": [
+        {
+          "id": "eval_py_welford",
+          "passed": true,
+          "calls": 1,
+          "tokens": 60,
+          "error": ""
+        },
+        {
+          "id": "eval_py_quat",
+          "passed": true,
+          "calls": 1,
+          "tokens": 71,
+          "error": ""
+        },
+        {
+          "id": "eval_py_lerp",
+          "passed": false,
+          "calls": 1,
+          "tokens": 32,
+          "error": "Traceback (most recent call last):\n  File \"<TMP_DIR>\", line 5, in <module>\n    assert clamped_lerp(10.0, 20.0,"
+        },
+        {
+          "id": "eval_py_logsumexp",
+          "passed": false,
+          "calls": 1,
+          "tokens": 53,
+          "error": "Traceback (most recent call last):\n  File \"<TMP_DIR>\", line 8, in <module>\n    assert abs(logsumexp([1000.0, 1"
+        },
+        {
+          "id": "eval_py_l1_dist",
+          "passed": true,
+          "calls": 1,
+          "tokens": 31,
+          "error": ""
+        },
+        {
+          "id": "eval_py_sigmoid",
+          "passed": false,
+          "calls": 1,
+          "tokens": 68,
+          "error": "Traceback (most recent call last):\n  File \"<TMP_DIR>\", line 11, in <module>\n    assert safe_sigmoid(-1000.0) ="
+        },
+        {
+          "id": "eval_py_jaccard",
+          "passed": true,
+          "calls": 1,
+          "tokens": 50,
+          "error": ""
+        },
+        {
+          "id": "eval_py_rel_err",
+          "passed": true,
+          "calls": 1,
+          "tokens": 42,
+          "error": ""
+        },
+        {
+          "id": "eval_py_dot_cos",
+          "passed": true,
+          "calls": 1,
+          "tokens": 71,
+          "error": ""
+        },
+        {
+          "id": "eval_py_bin_acc",
+          "passed": false,
+          "calls": 1,
+          "tokens": 47,
+          "error": "Traceback (most recent call last):\n  File \"<TMP_DIR>\", line 4, in <module>\n    assert abs(binary_accuracy([0.9"
+        }
+      ],
+      "paper2code": [
+        {
+          "id": "eval_py_welford",
+          "passed": true,
+          "calls": 1,
+          "tokens": 60,
+          "error": ""
+        },
+        {
+          "id": "eval_py_quat",
+          "passed": true,
+          "calls": 1,
+          "tokens": 71,
+          "error": ""
+        },
+        {
+          "id": "eval_py_lerp",
+          "passed": false,
+          "calls": 3,
+          "tokens": 119,
+          "error": "SyntaxError: unmatched ')' at line 2"
+        },
+        {
+          "id": "eval_py_logsumexp",
+          "passed": false,
+          "calls": 3,
+          "tokens": 165,
+          "error": "Traceback (most recent call last):\n  File \"<TMP_DIR>\", line 8, in <module>\n    assert abs(logsumexp([1000.0, 1"
+        },
+        {
+          "id": "eval_py_l1_dist",
+          "passed": true,
+          "calls": 1,
+          "tokens": 31,
+          "error": ""
+        },
+        {
+          "id": "eval_py_sigmoid",
+          "passed": false,
+          "calls": 3,
+          "tokens": 207,
+          "error": "Traceback (most recent call last):\n  File \"<TMP_DIR>\", line 11, in <module>\n    assert safe_sigmoid(-1000.0) ="
+        },
+        {
+          "id": "eval_py_jaccard",
+          "passed": true,
+          "calls": 1,
+          "tokens": 50,
+          "error": ""
+        },
+        {
+          "id": "eval_py_rel_err",
+          "passed": true,
+          "calls": 1,
+          "tokens": 42,
+          "error": ""
+        },
+        {
+          "id": "eval_py_dot_cos",
+          "passed": true,
+          "calls": 1,
+          "tokens": 71,
+          "error": ""
+        },
+        {
+          "id": "eval_py_bin_acc",
+          "passed": false,
+          "calls": 3,
+          "tokens": 141,
+          "error": "Traceback (most recent call last):\n  File \"<TMP_DIR>\", line 4, in <module>\n    assert abs(binary_accuracy([0.9"
+        }
+      ],
+      "paper2lab": [
+        {
+          "id": "eval_py_welford",
+          "passed": true,
+          "calls": 1,
+          "tokens": 60,
+          "circuit_break": false,
+          "error": ""
+        },
+        {
+          "id": "eval_py_quat",
+          "passed": true,
+          "calls": 1,
+          "tokens": 71,
+          "circuit_break": false,
+          "error": ""
+        },
+        {
+          "id": "eval_py_lerp",
+          "passed": true,
+          "calls": 2,
+          "tokens": 89,
+          "circuit_break": false,
+          "error": ""
+        },
+        {
+          "id": "eval_py_logsumexp",
+          "passed": false,
+          "calls": 3,
+          "tokens": 159,
+          "circuit_break": false,
+          "error": "Traceback (most recent call last):\n  File \"<TMP_DIR>\", line 8, in <module>\n    assert abs(logsumexp([1000.0, 1"
+        },
+        {
+          "id": "eval_py_l1_dist",
+          "passed": true,
+          "calls": 1,
+          "tokens": 31,
+          "circuit_break": false,
+          "error": ""
+        },
+        {
+          "id": "eval_py_sigmoid",
+          "passed": false,
+          "calls": 3,
+          "tokens": 144,
+          "circuit_break": false,
+          "error": "Traceback (most recent call last):\n  File \"<TMP_DIR>\", line 8, in <module>\n    assert safe_sigmoid(-1000.0) =="
+        },
+        {
+          "id": "eval_py_jaccard",
+          "passed": true,
+          "calls": 1,
+          "tokens": 50,
+          "circuit_break": false,
+          "error": ""
+        },
+        {
+          "id": "eval_py_rel_err",
+          "passed": true,
+          "calls": 1,
+          "tokens": 42,
+          "circuit_break": false,
+          "error": ""
+        },
+        {
+          "id": "eval_py_dot_cos",
+          "passed": true,
+          "calls": 1,
+          "tokens": 71,
+          "circuit_break": false,
+          "error": ""
+        },
+        {
+          "id": "eval_py_bin_acc",
+          "passed": false,
+          "calls": 3,
+          "tokens": 141,
+          "circuit_break": false,
+          "error": "Traceback (most recent call last):\n  File \"<TMP_DIR>\", line 4, in <module>\n    assert abs(binary_accuracy([0.9"
+        }
+      ]
+    }
+  }
+}

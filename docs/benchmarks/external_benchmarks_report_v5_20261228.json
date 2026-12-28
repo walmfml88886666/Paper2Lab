@@ -1,0 +1,705 @@
+{
+  "date": "2026-12-28",
+  "title": "Paper2Lab V5 Zero-Truncation SFT + Dual-Machine Real-Manim-L1 GRPO Evaluation Report",
+  "root_cause_fixed": {
+    "v4_sft_truncation_ratio": "71.3% (712/998 rows >640 tokens, manim_repair=100.0%, manim_real=97.5%)",
+    "v5_sft_truncation_ratio": "0.0% (0/1136 rows >1536 tokens, 100% intact closing fences & <|im_end|>)",
+    "v5_manim_ext_overlap_dropped": 43,
+    "v5_lora": "r=32, alpha=64, all-linear (q/k/v/o/gate/up/down), 36.93M trainable params"
+  },
+  "training_logs": {
+    "v5_sft": {
+      "stage": "v5_sft",
+      "samples": 1136,
+      "truncated_samples": 0,
+      "epochs": 2,
+      "lora_r": 32,
+      "lr": 0.00015,
+      "max_len": 1536,
+      "grad_accum": 16,
+      "trainable_params_m": 36.93,
+      "initial_loss": 0.5662,
+      "final_loss": 0.2411,
+      "elapsed_s": 253.7
+    },
+    "v5_grpo_round1": {
+      "round": 1,
+      "tasks": 12,
+      "nonzero_updates": 10,
+      "update_ratio": 0.8333,
+      "mean_reward": 0.6055,
+      "manim_rollouts": 32,
+      "manim_render_ok": 13,
+      "manim_l1_pass": 1,
+      "manim_hit_cap": 2,
+      "lr": 1.5e-05,
+      "kl_beta": 0.04,
+      "elapsed_s": 9.8
+    },
+    "v5_grpo_round2": {
+      "round": 2,
+      "tasks": 12,
+      "nonzero_updates": 9,
+      "update_ratio": 0.75,
+      "mean_reward": 0.5085,
+      "manim_rollouts": 32,
+      "manim_render_ok": 7,
+      "manim_l1_pass": 0,
+      "manim_hit_cap": 1,
+      "lr": 1.5e-05,
+      "kl_beta": 0.04,
+      "elapsed_s": 7.9
+    }
+  },
+  "internal_eval52_comparison": {
+    "base_qcoder15b": {
+      "pass_rate": 0.6538,
+      "mean_reward": 0.7904,
+      "total_truncated": 6
+    },
+    "v4_sft_15b": {
+      "pass_rate": 0.7308,
+      "mean_reward": 0.8258,
+      "total_truncated": 9
+    },
+    "v4_grpo_15b": {
+      "pass_rate": 0.7308,
+      "mean_reward": 0.8118,
+      "total_truncated": 9
+    },
+    "v4_grpo_plus_camp_a": {
+      "pass_rate": 0.7308,
+      "mean_reward": 0.8432,
+      "total_truncated": 13
+    },
+    "v5_sft_15b": {
+      "n_tasks": 52,
+      "overall_pass_rate": 0.8269,
+      "overall_mean_reward": 0.8847,
+      "total_truncated": 3,
+      "by_domain": {
+        "manim_real": {
+          "n": 12,
+          "pass_rate": 0.9167,
+          "mean_reward": 0.925,
+          "truncated": 1
+        },
+        "paper_repro": {
+          "n": 12,
+          "pass_rate": 1.0,
+          "mean_reward": 0.9626,
+          "truncated": 0
+        },
+        "python_exec": {
+          "n": 10,
+          "pass_rate": 0.6,
+          "mean_reward": 0.767,
+          "truncated": 0
+        },
+        "swe_patch": {
+          "n": 8,
+          "pass_rate": 0.5,
+          "mean_reward": 0.7106,
+          "truncated": 2
+        },
+        "threejs_html": {
+          "n": 10,
+          "pass_rate": 1.0,
+          "mean_reward": 1.0,
+          "truncated": 0
+        }
+      },
+      "elapsed_s": 280.5,
+      "adapter": "<REMOTE_WORKSPACE>",
+      "camp_a_hints": false
+    },
+    "v5_grpo_15b": {
+      "n_tasks": 52,
+      "overall_pass_rate": 0.7885,
+      "overall_mean_reward": 0.8648,
+      "total_truncated": 3,
+      "by_domain": {
+        "manim_real": {
+          "n": 12,
+          "pass_rate": 0.9167,
+          "mean_reward": 0.925,
+          "truncated": 1
+        },
+        "paper_repro": {
+          "n": 12,
+          "pass_rate": 0.9167,
+          "mean_reward": 0.8909,
+          "truncated": 2
+        },
+        "python_exec": {
+          "n": 10,
+          "pass_rate": 0.6,
+          "mean_reward": 0.754,
+          "truncated": 0
+        },
+        "swe_patch": {
+          "n": 8,
+          "pass_rate": 0.375,
+          "mean_reward": 0.7048,
+          "truncated": 0
+        },
+        "threejs_html": {
+          "n": 10,
+          "pass_rate": 1.0,
+          "mean_reward": 1.0,
+          "truncated": 0
+        }
+      },
+      "elapsed_s": 254.7,
+      "adapter": "<REMOTE_WORKSPACE>",
+      "camp_a_hints": false
+    }
+  },
+  "external_benchmarks_gpu_v5": {
+    "v5_sft_15b": {
+      "manibench": {
+        "n": 12,
+        "syntax_rate": 0.75,
+        "guard_rate": 0.75,
+        "truncation_rate": 0.3333,
+        "fence_rate": 1.0,
+        "avg_tokens": 803.3,
+        "scene_class_rate": 1.0,
+        "manim_import_rate": 1.0,
+        "animation_call_rate": 1.0,
+        "deprecated_api_rate": 0.0,
+        "deprecated_api_breakdown": {},
+        "elapsed_s": 39.7
+      },
+      "theorem_explain_bench": {
+        "n": 48,
+        "syntax_rate": 0.9375,
+        "guard_rate": 0.9375,
+        "truncation_rate": 0.0208,
+        "fence_rate": 1.0,
+        "avg_tokens": 531.8,
+        "scene_class_rate": 0.9583,
+        "manim_import_rate": 1.0,
+        "animation_call_rate": 1.0,
+        "deprecated_api_rate": 0.0,
+        "deprecated_api_breakdown": {},
+        "elapsed_s": 118.3
+      },
+      "mmmc": {
+        "n": 24,
+        "syntax_rate": 0.9583,
+        "guard_rate": 0.9583,
+        "truncation_rate": 0.0417,
+        "fence_rate": 1.0,
+        "avg_tokens": 683.5,
+        "scene_class_rate": 1.0,
+        "manim_import_rate": 1.0,
+        "animation_call_rate": 1.0,
+        "deprecated_api_rate": 0.0,
+        "deprecated_api_breakdown": {},
+        "elapsed_s": 69.2
+      },
+      "scireplicate_bench": {
+        "n": 100,
+        "syntax_rate": 0.97,
+        "guard_rate": 0.97,
+        "truncation_rate": 0.07,
+        "fence_rate": 1.0,
+        "avg_tokens": 258.3,
+        "mean_token_jaccard": 0.1675,
+        "mean_ext_api_recall": 0.3049,
+        "n_with_ext_apis": 77,
+        "elapsed_s": 104.1
+      },
+      "science_agent_bench": {
+        "n": 102,
+        "syntax_rate": 0.8824,
+        "guard_rate": 0.8824,
+        "truncation_rate": 0.1863,
+        "fence_rate": 1.0,
+        "avg_tokens": 384.0,
+        "output_fname_hit_rate": 0.7549,
+        "elapsed_s": 135.4
+      }
+    },
+    "v5_grpo_15b": {
+      "manibench": {
+        "n": 12,
+        "syntax_rate": 0.8333,
+        "guard_rate": 0.8333,
+        "truncation_rate": 0.1667,
+        "fence_rate": 1.0,
+        "avg_tokens": 769.8,
+        "scene_class_rate": 1.0,
+        "manim_import_rate": 1.0,
+        "animation_call_rate": 1.0,
+        "deprecated_api_rate": 0.0,
+        "deprecated_api_breakdown": {},
+        "elapsed_s": 33.0
+      },
+      "theorem_explain_bench": {
+        "n": 48,
+        "syntax_rate": 0.9375,
+        "guard_rate": 0.9375,
+        "truncation_rate": 0.0208,
+        "fence_rate": 1.0,
+        "avg_tokens": 446.5,
+        "scene_class_rate": 0.9583,
+        "manim_import_rate": 1.0,
+        "animation_call_rate": 1.0,
+        "deprecated_api_rate": 0.0,
+        "deprecated_api_breakdown": {},
+        "elapsed_s": 93.6
+      },
+      "mmmc": {
+        "n": 24,
+        "syntax_rate": 0.9583,
+        "guard_rate": 0.9583,
+        "truncation_rate": 0.0417,
+        "fence_rate": 1.0,
+        "avg_tokens": 498.8,
+        "scene_class_rate": 1.0,
+        "manim_import_rate": 1.0,
+        "animation_call_rate": 1.0,
+        "deprecated_api_rate": 0.0,
+        "deprecated_api_breakdown": {},
+        "elapsed_s": 56.3
+      },
+      "scireplicate_bench": {
+        "n": 100,
+        "syntax_rate": 0.97,
+        "guard_rate": 0.97,
+        "truncation_rate": 0.04,
+        "fence_rate": 1.0,
+        "avg_tokens": 252.3,
+        "mean_token_jaccard": 0.1686,
+        "mean_ext_api_recall": 0.2989,
+        "n_with_ext_apis": 77,
+        "elapsed_s": 112.2
+      },
+      "science_agent_bench": {
+        "n": 102,
+        "syntax_rate": 0.902,
+        "guard_rate": 0.902,
+        "truncation_rate": 0.1078,
+        "fence_rate": 1.0,
+        "avg_tokens": 368.7,
+        "output_fname_hit_rate": 0.8333,
+        "elapsed_s": 134.8
+      }
+    },
+    "v5_grpo_15b_cap1280": {
+      "manibench": {
+        "n": 12,
+        "syntax_rate": 0.9167,
+        "guard_rate": 0.9167,
+        "truncation_rate": 0.0833,
+        "fence_rate": 1.0,
+        "avg_tokens": 791.8,
+        "scene_class_rate": 1.0,
+        "manim_import_rate": 1.0,
+        "animation_call_rate": 1.0,
+        "deprecated_api_rate": 0.0,
+        "deprecated_api_breakdown": {},
+        "elapsed_s": 37.1
+      },
+      "theorem_explain_bench": {
+        "n": 48,
+        "syntax_rate": 0.9375,
+        "guard_rate": 0.9375,
+        "truncation_rate": 0.0,
+        "fence_rate": 1.0,
+        "avg_tokens": 449.9,
+        "scene_class_rate": 0.9583,
+        "manim_import_rate": 1.0,
+        "animation_call_rate": 1.0,
+        "deprecated_api_rate": 0.0,
+        "deprecated_api_breakdown": {},
+        "elapsed_s": 87.4
+      },
+      "mmmc": {
+        "n": 24,
+        "syntax_rate": 1.0,
+        "guard_rate": 1.0,
+        "truncation_rate": 0.0,
+        "fence_rate": 1.0,
+        "avg_tokens": 506.4,
+        "scene_class_rate": 1.0,
+        "manim_import_rate": 1.0,
+        "animation_call_rate": 1.0,
+        "deprecated_api_rate": 0.0,
+        "deprecated_api_breakdown": {},
+        "elapsed_s": 53.2
+      }
+    }
+  },
+  "external_benchmarks_local_manim_l1_v5": {
+    "v5_grpo_15b": {
+      "manibench": {
+        "n": 12,
+        "syntax_rate": 0.8333,
+        "render_ok_count": 3,
+        "render_ok_rate": 0.25,
+        "l1_pass_count": 0,
+        "l1_pass_rate": 0.0,
+        "overlap_count": 3,
+        "oob_count": 2,
+        "error_breakdown": {
+          "runtime_error": 6,
+          "syntax_error": 2,
+          "l1_overlap_and_oob": 2,
+          "latex_error": 1,
+          "l1_overlap": 1
+        }
+      },
+      "mmmc": {
+        "n": 24,
+        "syntax_rate": 0.9583,
+        "render_ok_count": 21,
+        "render_ok_rate": 0.875,
+        "l1_pass_count": 6,
+        "l1_pass_rate": 0.25,
+        "overlap_count": 14,
+        "oob_count": 7,
+        "error_breakdown": {
+          "l1_overlap": 8,
+          "l1_overlap_and_oob": 6,
+          "runtime_error": 1,
+          "latex_error": 1,
+          "l1_oob": 1,
+          "syntax_error": 1
+        }
+      },
+      "theorem_explain_bench": {
+        "n": 48,
+        "syntax_rate": 0.9375,
+        "render_ok_count": 40,
+        "render_ok_rate": 0.8333,
+        "l1_pass_count": 1,
+        "l1_pass_rate": 0.0208,
+        "overlap_count": 37,
+        "oob_count": 23,
+        "error_breakdown": {
+          "l1_overlap_and_oob": 21,
+          "l1_overlap": 16,
+          "syntax_error": 3,
+          "l1_oob": 2,
+          "latex_error": 2,
+          "runtime_error": 2,
+          "no_scene_class": 1
+        }
+      }
+    },
+    "v5_grpo_15b_cap1280": {
+      "manibench": {
+        "n": 12,
+        "syntax_rate": 0.9167,
+        "render_ok_count": 3,
+        "render_ok_rate": 0.25,
+        "l1_pass_count": 0,
+        "l1_pass_rate": 0.0,
+        "overlap_count": 3,
+        "oob_count": 2,
+        "error_breakdown": {
+          "runtime_error": 7,
+          "l1_overlap_and_oob": 2,
+          "syntax_error": 1,
+          "latex_error": 1,
+          "l1_overlap": 1
+        }
+      },
+      "mmmc": {
+        "n": 24,
+        "syntax_rate": 1.0,
+        "render_ok_count": 21,
+        "render_ok_rate": 0.875,
+        "l1_pass_count": 6,
+        "l1_pass_rate": 0.25,
+        "overlap_count": 14,
+        "oob_count": 7,
+        "error_breakdown": {
+          "l1_overlap": 8,
+          "l1_overlap_and_oob": 6,
+          "runtime_error": 2,
+          "latex_error": 1,
+          "l1_oob": 1
+        }
+      },
+      "theorem_explain_bench": {
+        "n": 48,
+        "syntax_rate": 0.9375,
+        "render_ok_count": 40,
+        "render_ok_rate": 0.8333,
+        "l1_pass_count": 1,
+        "l1_pass_rate": 0.0208,
+        "overlap_count": 37,
+        "oob_count": 23,
+        "error_breakdown": {
+          "l1_overlap_and_oob": 21,
+          "l1_overlap": 16,
+          "syntax_error": 3,
+          "l1_oob": 2,
+          "latex_error": 2,
+          "runtime_error": 2,
+          "no_scene_class": 1
+        }
+      }
+    },
+    "v5_sft_15b": {
+      "manibench": {
+        "n": 12,
+        "syntax_rate": 0.75,
+        "render_ok_count": 4,
+        "render_ok_rate": 0.3333,
+        "l1_pass_count": 0,
+        "l1_pass_rate": 0.0,
+        "overlap_count": 4,
+        "oob_count": 3,
+        "error_breakdown": {
+          "runtime_error": 5,
+          "syntax_error": 3,
+          "l1_overlap_and_oob": 3,
+          "l1_overlap": 1
+        }
+      },
+      "mmmc": {
+        "n": 24,
+        "syntax_rate": 0.9583,
+        "render_ok_count": 18,
+        "render_ok_rate": 0.75,
+        "l1_pass_count": 2,
+        "l1_pass_rate": 0.0833,
+        "overlap_count": 16,
+        "oob_count": 7,
+        "error_breakdown": {
+          "l1_overlap": 9,
+          "l1_overlap_and_oob": 7,
+          "latex_error": 5,
+          "syntax_error": 1
+        }
+      },
+      "theorem_explain_bench": {
+        "n": 48,
+        "syntax_rate": 0.9375,
+        "render_ok_count": 36,
+        "render_ok_rate": 0.75,
+        "l1_pass_count": 1,
+        "l1_pass_rate": 0.0208,
+        "overlap_count": 31,
+        "oob_count": 21,
+        "error_breakdown": {
+          "l1_overlap_and_oob": 17,
+          "l1_overlap": 14,
+          "latex_error": 7,
+          "l1_oob": 4,
+          "syntax_error": 3,
+          "no_scene_class": 1,
+          "runtime_error": 1
+        }
+      }
+    }
+  },
+  "manim_totals_84_comparison": {
+    "base_qcoder15b": {
+      "n": 84,
+      "render_ok": 17,
+      "render_ok_rate": 0.2024,
+      "l1_pass": 0,
+      "l1_pass_rate": 0.0,
+      "deprecated_api_fails": 10,
+      "latex_error_fails": 50,
+      "overlap_flagged": 14,
+      "oob_flagged": 11
+    },
+    "v4_sft_15b": {
+      "n": 84,
+      "render_ok": 50,
+      "render_ok_rate": 0.5952,
+      "l1_pass": 4,
+      "l1_pass_rate": 0.0476,
+      "deprecated_api_fails": 1,
+      "latex_error_fails": 22,
+      "overlap_flagged": 32,
+      "oob_flagged": 28
+    },
+    "v4_grpo_15b": {
+      "n": 84,
+      "render_ok": 47,
+      "render_ok_rate": 0.5595,
+      "l1_pass": 9,
+      "l1_pass_rate": 0.1071,
+      "deprecated_api_fails": 0,
+      "latex_error_fails": 24,
+      "overlap_flagged": 28,
+      "oob_flagged": 27
+    },
+    "v5_sft_15b": {
+      "n": 84,
+      "render_ok": 58,
+      "render_ok_rate": 0.6905,
+      "l1_pass": 3,
+      "l1_pass_rate": 0.0357,
+      "l1_catch_of_render_ok": "55/58 (94.8%)",
+      "deprecated_api_fails": 0,
+      "deprecated_api_occurrences_gpu": 0,
+      "latex_error_fails": 12,
+      "runtime_error_fails": 6,
+      "syntax_error_fails": 7,
+      "overlap_flagged": 51,
+      "oob_flagged": 31
+    },
+    "v5_grpo_15b": {
+      "n": 84,
+      "render_ok": 64,
+      "render_ok_rate": 0.7619,
+      "l1_pass": 7,
+      "l1_pass_rate": 0.0833,
+      "l1_catch_of_render_ok": "57/64 (89.1%)",
+      "deprecated_api_fails": 0,
+      "deprecated_api_occurrences_gpu": 0,
+      "latex_error_fails": 4,
+      "runtime_error_fails": 9,
+      "syntax_error_fails": 6,
+      "overlap_flagged": 54,
+      "oob_flagged": 32
+    },
+    "v5_grpo_15b_cap1280": {
+      "n": 84,
+      "render_ok": 64,
+      "render_ok_rate": 0.7619,
+      "l1_pass": 7,
+      "l1_pass_rate": 0.0833,
+      "l1_catch_of_render_ok": "57/64 (89.1%)",
+      "deprecated_api_fails": 0,
+      "deprecated_api_occurrences_gpu": 0,
+      "latex_error_fails": 4,
+      "runtime_error_fails": 11,
+      "syntax_error_fails": 4,
+      "overlap_flagged": 54,
+      "oob_flagged": 32
+    }
+  },
+  "code_benchmarks_comparison": {
+    "scireplicate_bench_100": {
+      "base_qcoder15b": {
+        "n": 100,
+        "syntax_rate": 1.0,
+        "guard_rate": 1.0,
+        "truncation_rate": 0.01,
+        "fence_rate": 1.0,
+        "avg_tokens": 239.3,
+        "mean_token_jaccard": 0.1518,
+        "mean_ext_api_recall": 0.2857,
+        "n_with_ext_apis": 77,
+        "elapsed_s": 44.4
+      },
+      "v4_sft_15b": {
+        "n": 100,
+        "syntax_rate": 0.91,
+        "guard_rate": 0.91,
+        "truncation_rate": 0.1,
+        "fence_rate": 1.0,
+        "avg_tokens": 286.2,
+        "mean_token_jaccard": 0.1498,
+        "mean_ext_api_recall": 0.2388,
+        "n_with_ext_apis": 77,
+        "elapsed_s": 84.9
+      },
+      "v4_grpo_15b": {
+        "n": 100,
+        "syntax_rate": 0.96,
+        "guard_rate": 0.96,
+        "truncation_rate": 0.11,
+        "fence_rate": 1.0,
+        "avg_tokens": 297.0,
+        "mean_token_jaccard": 0.1494,
+        "mean_ext_api_recall": 0.2724,
+        "n_with_ext_apis": 77,
+        "elapsed_s": 83.9
+      },
+      "v5_sft_15b": {
+        "n": 100,
+        "syntax_rate": 0.97,
+        "guard_rate": 0.97,
+        "truncation_rate": 0.07,
+        "fence_rate": 1.0,
+        "avg_tokens": 258.3,
+        "mean_token_jaccard": 0.1675,
+        "mean_ext_api_recall": 0.3049,
+        "n_with_ext_apis": 77,
+        "elapsed_s": 104.1
+      },
+      "v5_grpo_15b": {
+        "n": 100,
+        "syntax_rate": 0.97,
+        "guard_rate": 0.97,
+        "truncation_rate": 0.04,
+        "fence_rate": 1.0,
+        "avg_tokens": 252.3,
+        "mean_token_jaccard": 0.1686,
+        "mean_ext_api_recall": 0.2989,
+        "n_with_ext_apis": 77,
+        "elapsed_s": 112.2
+      }
+    },
+    "science_agent_bench_102": {
+      "base_qcoder15b": {
+        "n": 102,
+        "syntax_rate": 0.951,
+        "guard_rate": 0.951,
+        "truncation_rate": 0.0588,
+        "fence_rate": 1.0,
+        "avg_tokens": 308.5,
+        "output_fname_hit_rate": 0.9216,
+        "elapsed_s": 62.8
+      },
+      "v4_sft_15b": {
+        "n": 102,
+        "syntax_rate": 0.8824,
+        "guard_rate": 0.8824,
+        "truncation_rate": 0.2353,
+        "fence_rate": 1.0,
+        "avg_tokens": 437.9,
+        "output_fname_hit_rate": 0.7059,
+        "elapsed_s": 114.5
+      },
+      "v4_grpo_15b": {
+        "n": 102,
+        "syntax_rate": 0.8529,
+        "guard_rate": 0.8529,
+        "truncation_rate": 0.2941,
+        "fence_rate": 1.0,
+        "avg_tokens": 444.7,
+        "output_fname_hit_rate": 0.7059,
+        "elapsed_s": 113.8
+      },
+      "v5_sft_15b": {
+        "n": 102,
+        "syntax_rate": 0.8824,
+        "guard_rate": 0.8824,
+        "truncation_rate": 0.1863,
+        "fence_rate": 1.0,
+        "avg_tokens": 384.0,
+        "output_fname_hit_rate": 0.7549,
+        "elapsed_s": 135.4
+      },
+      "v5_grpo_15b": {
+        "n": 102,
+        "syntax_rate": 0.902,
+        "guard_rate": 0.902,
+        "truncation_rate": 0.1078,
+        "fence_rate": 1.0,
+        "avg_tokens": 368.7,
+        "output_fname_hit_rate": 0.8333,
+        "elapsed_s": 134.8
+      }
+    }
+  },
+  "honest_tradeoffs_and_limits": [
+    "V5 GRPO lifts 84-item Manim render_ok to 76.2% (64/84, +20.2pp over V4 GRPO) and cuts latex_error to 4/84 (-83.3%), ScienceAgentBench truncation 29.4%->10.8% & fname_hit 70.6%->83.3%, SciReplicate syntax 97% & ext_api_recall 29.89%.",
+    "MMMC l1_pass triples (2/24 -> 6/24, 25.0%); however TEB l1_pass drops 7/48 -> 1/48 as more complex theorems now compile and render into the L1 probe (overlap flagged 37/48).",
+    "ManiBench runtime_error is 6/12 under V5 GRPO; L1 probe catches 57/64 (89.1%) renderable videos with overlap/OOB, proving why runtime QA-1 + retry/host fallback remains essential for 1.5B models.",
+    "On internal 52-task eval, V5 SFT scores 0.8269/0.8847 while V5 GRPO scores 0.7885/0.8648 (both far above V4 0.7308/0.8118) \u2014 length regularization slightly trades 1 paper_repro & 1 swe_patch for much stronger out-of-distribution completeness."
+  ],
+  "note_on_measurement": "V5 local Manim L1 checks used score_manim_l1_fast.py (write_to_movie=False, dry_run=False for bench-full, real pdflatex & mobject bbox checks, zero .mp4 retained); V4 baseline reused docs/external_benchmarks_report_20261226.json."
+}
