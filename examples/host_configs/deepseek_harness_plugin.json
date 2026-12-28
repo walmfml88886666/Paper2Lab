@@ -1,0 +1,20 @@
+{
+  "plugin_id": "paper2lab",
+  "name": "Paper2Lab",
+  "stdio_command": "<PATH_TO_PAPER2LAB>/.venv/bin/paper2lab-mcp",
+  "args": [
+    "--transport",
+    "stdio"
+  ],
+  "shared_ledger": "<PATH_TO_PAPER2LAB>/data/ledger.db",
+  "tools": [
+    "inspect_paper_sources",
+    "build_bilingual_lesson",
+    "execute_repro_experiment",
+    "audit_experiment_consistency",
+    "render_and_probe_manim",
+    "render_and_probe_threejs",
+    "run_full_paper2lab_pipeline",
+    "consolidate_memory_auto_dream"
+  ]
+}

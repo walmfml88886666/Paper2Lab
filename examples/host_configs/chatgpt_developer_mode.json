@@ -1,0 +1,7 @@
+{
+  "name": "Paper2Lab",
+  "transport": "streamable_http",
+  "endpoint_example": "https://<your-secure-tunnel>/mcp",
+  "local_bind": "http://127.0.0.1:8765/mcp",
+  "notes": "Expose the local Streamable HTTP MCP server through a secure tunnel so ChatGPT shares the same ledger.db."
+}
