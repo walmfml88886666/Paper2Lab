@@ -1,0 +1,17 @@
+name: Benchmark Report
+description: Share reproducible benchmark or probe evaluation findings.
+labels: ["benchmark"]
+body:
+  - type: input
+    id: dataset
+    attributes:
+      label: Dataset / benchmark name and task count
+    validations:
+      required: true
+  - type: textarea
+    id: results
+    attributes:
+      label: Verified results & honest boundaries
+      description: Include model backend, retry budget, and failure modes.
+    validations:
+      required: true
