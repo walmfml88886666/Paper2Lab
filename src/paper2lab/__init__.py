@@ -1,3 +1,3 @@
 """Paper2Lab: Self-evolving paper-to-code reproduction and interactive visual director agent."""
 
-__version__ = "0.3.0"
+__version__ = "0.4.0"
