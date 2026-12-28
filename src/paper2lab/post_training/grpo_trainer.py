@@ -28,7 +28,6 @@ class GRPOTrainConfig:
 
 def _sequence_logprob(model, input_ids, prompt_len: int):
     """Compute differentiable sum of log-probabilities over completion tokens."""
-    import torch
     import torch.nn.functional as F
 
     outputs = model(input_ids=input_ids)
@@ -207,7 +206,7 @@ def run_sandbox_grpo(
             optimizer.zero_grad(set_to_none=True)
             total_pg_loss = torch.tensor(0.0, device=device)
             active_adv = False
-            for seq, adv in zip(seq_tensors, advantages):
+            for seq, adv in zip(seq_tensors, advantages, strict=True):
                 if abs(adv) < 1e-6 or seq.shape[1] <= prompt_len:
                     continue
                 active_adv = True

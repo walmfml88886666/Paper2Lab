@@ -1,0 +1,15 @@
+# Changelog
+
+All notable changes to **Paper2Lab** are documented in this file.
+
+## [0.2.0] - 2026-12-28
+### Added
+- GitHub Actions CI workflow (read-only `ruff --no-fix`, Playwright Chromium install, `pytest -q -rs`).
+- Issue templates, PR template, `CONTRIBUTING.md`, `SECURITY.md`, `CODE_OF_CONDUCT.md`, and `PROJECT_RULE.md`.
+
+### Fixed
+- Resolved 9 Ruff lint issues (`F401`, `F541`, `B905`) across `src/paper2lab/` and `tests/`.
+
+## [0.1.0] - 2026-12-28
+### Added
+- Initial public release of Paper2Lab core package, 9-node LangGraph `StateGraph`, SQLite `ExperimentLedger`, GT-EIR contract, L1 Manim/Three.js probes, L2 isolated critic, host-model fallback bridge, 8 MCP tools, and Antigravity plugin bundle.

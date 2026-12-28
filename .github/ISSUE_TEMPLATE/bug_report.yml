@@ -1,0 +1,25 @@
+name: Bug Report
+description: Report a bug in parsing, reproduction, probes, or MCP integration.
+labels: ["bug"]
+body:
+  - type: textarea
+    id: summary
+    attributes:
+      label: What happened?
+      description: Clear description of the bug and expected behavior.
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Minimal reproduction
+      description: Commands, input fixture, and traceback (redact any secrets).
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Paper2Lab version & Python environment
+      placeholder: "e.g., v0.5.0, Python 3.12, Ubuntu 24.04"
+    validations:
+      required: true

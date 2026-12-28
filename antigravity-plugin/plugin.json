@@ -1,7 +1,7 @@
 {
   "name": "paper2lab",
   "displayName": "Paper2Lab",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Read papers and code, replay controlled experiments, and explore methods with interactive HTML/Manim animations. Currently focused on engineering disciplines, with planned expansion to all academic disciplines.",
   "logo": "assets/logo.svg",
   "suggestedPrompts": [

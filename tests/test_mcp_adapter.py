@@ -10,7 +10,6 @@ from mcp import ClientSession, StdioServerParameters
 from mcp.client.stdio import stdio_client
 
 from paper2lab.adapters.antigravity_plugin import generate_antigravity_plugin
-from paper2lab.adapters.mcp_server import mcp
 
 
 @pytest.mark.asyncio

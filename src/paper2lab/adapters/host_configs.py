@@ -4,7 +4,6 @@ from __future__ import annotations
 
 import json
 from pathlib import Path
-from typing import Any
 
 
 def generate_multi_host_configs(project_root: Path, output_dir: Path, http_port: int = 8765) -> dict[str, Path]:
@@ -31,7 +30,7 @@ PYTHONUNBUFFERED = "1"
             {
                 "name": "Paper2Lab",
                 "transport": "streamable_http",
-                "endpoint_example": f"https://<your-secure-tunnel>/mcp",
+                "endpoint_example": "https://<your-secure-tunnel>/mcp",
                 "local_bind": f"http://127.0.0.1:{http_port}/mcp",
                 "notes": "Expose the local Streamable HTTP MCP server via a secure tunnel so ChatGPT shares the same ledger.db.",
             },
