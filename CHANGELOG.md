@@ -2,6 +2,12 @@
 
 All notable changes to **Paper2Lab** are documented in this file.
 
+## [0.3.0] - 2026-12-28
+### Added
+- Portable placeholder multi-host MCP templates under `examples/host_configs/`.
+- Self-contained offline demo `examples/quickstart_ledger_demo.py`.
+- Hygiene and example regression tests (`tests/test_oss_examples_hygiene.py`).
+
 ## [0.2.0] - 2026-12-28
 ### Added
 - GitHub Actions CI workflow (read-only `ruff --no-fix`, Playwright Chromium install, `pytest -q -rs`).

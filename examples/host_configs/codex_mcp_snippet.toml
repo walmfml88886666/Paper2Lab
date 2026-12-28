@@ -1,0 +1,4 @@
+# Append to ~/.codex/config.toml to share the Paper2Lab MCP server with OpenAI Codex CLI
+[mcp_servers.paper2lab]
+command = "<PATH_TO_PAPER2LAB>/.venv/bin/paper2lab-mcp"
+args = ["--transport", "stdio"]
