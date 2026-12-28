@@ -2,6 +2,14 @@
 
 All notable changes to **Paper2Lab** are documented in this file.
 
+## [0.5.0] - 2026-12-28
+### Added
+- Flagship pure-English `README.md` with badges, 2x Retina diagrams, quickstart, 8-tool MCP table, and benchmark comparison.
+- Version-synchronization regression test (`tests/test_version_sync.py`).
+
+### Changed
+- Aligned `pyproject.toml`, `paper2lab.__version__`, and `antigravity-plugin/plugin.json` to `0.5.0`.
+
 ## [0.4.0] - 2026-12-28
 ### Added
 - 2x Retina English diagrams: `paper2lab_workflow.png`, `paper2lab_architecture.png`, `demo_cli_pipeline.png`, and `demo_comparison.png`.
