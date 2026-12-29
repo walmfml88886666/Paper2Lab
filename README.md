@@ -92,7 +92,7 @@ paper2lab-mcp --transport stdio
   <img src="docs/demo_comparison.png" alt="Plugin head-to-head comparison and public benchmarks" width="100%" />
 </p>
 
-- **Reports:** Sanitized JSON outputs under [`docs/benchmarks/`](docs/benchmarks/).
+- **Protocol:** Tracks 1 &amp; 2 share the same local `qwen2.5-coder-1.5b-sci-v5` backend (`max_retries=2`, upstream cloud VLMs/TTS stripped for fairness). The 5-benchmark table compares un-tuned `Base 1.5B` vs. `V5 GRPO` single-shot (no retries); raw JSONs live under [`docs/benchmarks/`](docs/benchmarks/).
 - **Honest limits:** Under the 1.5B local SLM, single-shot `TheoremExplainBench` (`n=48`) clean L1 pass is `1/48` (`37/48` renderable scenes flag overlaps) and `ManiBench` sees `6/12` runtime errors — see [`docs/architecture.md`](docs/architecture.md#3-benchmarks--honest-limitations) for full methodology and trade-offs.
 
 ---
